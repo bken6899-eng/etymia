@@ -1,0 +1,10 @@
+.term-card { border-top: 3px solid var(--gold); }
+.term-card h3 { margin-bottom: 0; }
+.equiv { color: var(--muted) !important; font-size: 13px; margin-top: 0; }
+.def-group { margin-top: 14px; border-inline-start: 3px solid var(--cyan); padding-inline-start: 16px; }
+.def-group summary { cursor: pointer; color: var(--cyan); font-weight: 800; }
+.def-group sup { color: var(--gold); margin-inline-start: 3px; }
+.notes { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+#user-dashboard .feature-card { border-top: 3px solid var(--cyan); }
+#user-dashboard .feature-card:nth-child(2) { border-top-color: var(--gold); }
+#my-books-list { max-height: 260px; overflow-y: auto; }
