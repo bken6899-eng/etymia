@@ -1,0 +1,29 @@
+# docker compose up --build   (بعد نسخ .env.example إلى .env وتعبئته)
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongo_data:/data/db]
+
+  ai:
+    build: ./ai_service
+    restart: unless-stopped
+    environment:
+      AI_INTERNAL_KEY: ${AI_INTERNAL_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      AI_MODEL: ${AI_MODEL:-claude-sonnet-5-5}
+
+  web:
+    build: .
+    restart: unless-stopped
+    ports: ["3000:3000"]
+    env_file: .env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/etymia
+      AI_URL: http://ai:8000
+    volumes: [uploads:/app/uploads]
+    depends_on: [mongo, ai]
+
+volumes:
+  mongo_data:
+  uploads:

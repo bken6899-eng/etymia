@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#081225">
+    <meta name="description" content="إيتيميا ETYMIA: منصة معجمية ذكية للبحث اللغوي والاصطلاحي ، مع الشواهد والمراجع والصفحات.">
+    <title>إيتيميا | ETYMIA - المعجم الرقمي الذكي</title>
+
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/etymia-dictionary.css">
+
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="#top" class="brand">
+            <img src="img/logo.png" alt="ETYMIA" class="logo-img">
+            <div>
+                <div class="brand-name">ETYMIA <span>إيتيميا</span></div>
+                <small>المعجم الرقمي الذكي</small>
+            </div>
+        </a>
+
+        <nav class="main-nav">
+            <a href="#top">الرئيسية</a>
+            <a href="#search-box">المعجم الذكي</a>
+            <a href="#features">إمكانات المنصة</a>
+            <a href="#about">عن إيتيميا</a>
+            <a href="#plans">الاشتراكات</a>
+            <a href="#contact">تواصل معنا</a>
+        </nav>
+
+        <div class="header-actions">
+            <select id="lang-select" class="language-select"
+                    onchange="setLang(this.value)" aria-label="Language">
+                <option value="ar">العربية</option>
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+            </select>
+
+            <div id="auth-area" class="auth-area">
+                <button type="button" class="btn-outline"
+                        onclick="showAuth('login')">تسجيل الدخول</button>
+                <button type="button" class="btn-cyan"
+                        onclick="showAuth('register')">إنشاء حساب</button>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="القائمة">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav">
+        <a href="#top">الرئيسية</a>
+        <a href="#search-box">المعجم الذكي</a>
+        <a href="#features">إمكانات المنصة</a>
+        <a href="#about">عن إيتيميا</a>
+        <a href="#plans">الاشتراكات</a>
+        <a href="#contact">تواصل معنا</a>
+    </nav>
+</header>
+
+<main id="top">
+
+    <!-- الواجهة الرئيسية -->
+    <section class="hero container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-sparkles"></i>
+                معجم رقمي مدعوم بالذكاء الاصطناعي
+            </div>
+
+            <h1>
+                اكتشف <span class="gradient-text">أصل الكلمة</span>
+                <br>
+                وافهم تاريخها ودلالاتها
+            </h1>
+
+            <p class="hero-description">
+                مساحة معرفية متخصصة في البحث اللغوي والاصطلاحي ،
+                تجمع التعريفات والشواهد والمصادر في تجربة بحثية واحدة.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#search-box" class="btn-gold">
+                    ابدأ البحث <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <a href="#about" class="btn-outline">اكتشف إيتيميا</a>
+            </div>
+
+            <div class="hero-points">
+                <span><i class="fa-solid fa-circle-check"></i> مصادر وصفحات</span>
+                <span><i class="fa-solid fa-circle-check"></i> تحليل لغوي</span>
+                <span><i class="fa-solid fa-circle-check"></i> متعدد اللغات</span>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="hero-logo-box">
+                <img src="img/logo.png" alt="شعار إيتيميا">
+                <div class="hero-logo-text">ETYMIA</div>
+                <small>ἔτυμον · الأصل الصادق للكلمة</small>
+            </div>
+            
+            <div class="floating-word word-one">الدلالة</div>
+            <div class="floating-word word-two">التأثيل</div>
+            <div class="floating-word word-three">المعنى</div>
+        </div>
+    </section>
+
+    <!-- مساحة الباحث -->
+    <section id="user-dashboard" class="container dashboard-section hidden">
+        <div class="section-heading">
+            <span class="eyebrow">المساحة الشخصية</span>
+            <h2>مساحة <span class="gradient-text">الباحث</span></h2>
+            <p>إدارة حسابك ومتابعة كتبك وأبحاثك.</p>
+        </div>
+
+        <div class="features-grid">
+            <article class="feature-card">
+                <div class="feature-icon cyan"><i class="fa-solid fa-user"></i></div>
+                <h3>حسابي</h3>
+                <p id="user-name">الباحث</p>
+                <p id="user-email"></p>
+                <p id="user-plan"></p>
+                <button type="button" class="btn-outline" onclick="etymiaLogout()">
+                    تسجيل الخروج
+                </button>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon gold"><i class="fa-solid fa-book-open"></i></div>
+                <h3>كتبي البحثية</h3>
+                <div id="my-books-list">جارٍ تحميل الكتب...</div>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon cyan"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <h3>البحث الذكي</h3>
+                <p>ابحث في المعجم وصفحات الكتب المتاحة لحسابك.</p>
+                <button type="button" class="btn-cyan"
+                        onclick="document.getElementById('search-box').scrollIntoView({behavior:'smooth'})">
+                    ابدأ البحث
+                </button>
+            </article>
+        </div>
+    </section>
+
+    <!-- مساحة المدير -->
+    <section id="admin-dashboard" class="container dashboard-section hidden" data-admin-only>
+        <div class="section-heading">
+            <span class="eyebrow">إدارة المنصة</span>
+            <h2>لوحة <span class="gradient-text">المدير</span></h2>
+            <p>أنت مسجل بصلاحية مدير. أدوات إدارة الكتب يجب أن تكون محمية بصلاحية المدير في الخادم أيضًا.</p>
+        </div>
+        <article class="feature-card">
+            <h3>إدارة المحتوى</h3>
+            <p>لا تُعرض أدوات رفع الكتب هنا قبل حماية مسار الرفع بصلاحية المدير في الخادم.</p>
+        </article>
+    </section>
+
+    <!-- البحث -->
+    <section id="search-box" class="search-section container">
+        <div class="section-heading">
+            <span class="eyebrow">المعجم التفاعلي</span>
+            <h2>ابحث عن <span class="gradient-text">أي كلمة</span></h2>
+            <p>اكتب الكلمة أو الجذر أو المصطلح أو إحدى صِيَغه.</p>
+        </div>
+
+        <form id="search-form" class="main-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="search-input" type="search"
+                   placeholder="مثال: البلاغة، علم، philosophy..."
+                   autocomplete="off" required>
+            <button type="submit">بحث <i class="fa-solid fa-arrow-left"></i></button>
+        </form>
+
+        <div class="search-options">
+            <span>اقتراحات:</span>
+            <button type="button" class="suggestion" onclick="quickSearch('البلاغة')">البلاغة</button>
+            <button type="button" class="suggestion" onclick="quickSearch('التأثيل')">التأثيل</button>
+            <button type="button" class="suggestion" onclick="quickSearch('علم')">علم</button>
+            <button type="button" class="suggestion" onclick="quickSearch('الفلسفة')">الفلسفة</button>
+        </div>
+
+        <div id="search-status" class="search-status" aria-live="polite"></div>
+        <section id="results-section" class="results-section hidden"></section>
+    </section>
+
+    <!-- الوظائف -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-heading">
+                <span class="eyebrow">ما الذي يميز إيتيميا؟</span>
+                <h2>أكثر من مجرد <span class="gradient-text">معجم</span></h2>
+                <p>أدوات معرفية تجمع بين المعجم والبحث والتحليل.</p>
+            </div>
+
+            <div class="features-grid">
+                <article class="feature-card">
+                    <div class="feature-icon cyan"><i class="fa-solid fa-spell-check"></i></div>
+                    <h3>البحث الصرفي الذكي</h3>
+                    <p>البحث عن الكلمة وصيغها وجذرها والمرادفات.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon gold"><i class="fa-solid fa-book-open"></i></div>
+                    <h3>التعريفات الموثقة</h3>
+                    <p>عرض التعريفات اللغوية والاصطلاحية وربطها بالمصادر والصفحات.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon cyan"><i class="fa-solid fa-brain"></i></div>
+                    <h3>التحليل الدلالي</h3>
+                    <p>تحليل المعنى والسياق والتطور الدلالي والتأثيل عند توافر الأدلة.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon gold"><i class="fa-solid fa-diagram-project"></i></div>
+                    <h3>شبكة المفاهيم</h3>
+                    <p>ربط المصطلحات بالمفاهيم والجذور والمجالات المعرفية.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon cyan"><i class="fa-solid fa-language"></i></div>
+                    <h3>تعدد اللغات</h3>
+                    <p>تجربة بحثية بالعربية والفرنسية والإنجليزية.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon gold"><i class="fa-solid fa-bookmark"></i></div>
+                    <h3>مساحة الباحث</h3>
+                    <p>حفظ الكلمات وتنظيم نتائج البحث والعودة إلى المراجع.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- الإحصائيات -->
+    <section id="stats-section" class="container stats-section">
+        <div class="stat-item">
+            <i class="fa-solid fa-book"></i>
+            <strong id="stat-words">—</strong>
+            <span>كلمة ومصطلح</span>
+        </div>
+        <div class="stat-item">
+            <i class="fa-solid fa-seedling"></i>
+            <strong id="stat-roots">—</strong>
+            <span>جذر لغوي</span>
+        </div>
+        <div class="stat-item">
+            <i class="fa-solid fa-earth-africa"></i>
+            <strong>3+</strong>
+            <span>لغات البحث</span>
+        </div>
+    </section>
+
+    <!-- عن المنصة -->
+    <section id="about" class="about-section">
+        <div class="container about-inner">
+            <div class="about-symbol">
+                <img src="img/logo.png" alt="ETYMIA">
+            </div>
+
+            <div class="about-text">
+                <span class="eyebrow">عن المنصة</span>
+                <h2>إيتيميا... حين تلتقي الكلمة بأصلها</h2>
+                <p>
+                    إيتيميا منصة معجمية رقمية ذكية تهدف إلى تطوير البحث
+                    اللغوي والاصطلاحي، وتيسير الوصول إلى التعريفات والشواهد
+                    والمصادر، مع ربط الكلمات بأصولها وجذورها ودلالاتها.
+                </p>
+                <p>
+                    تعتمد المنصة على تقنيات معالجة اللغة والذكاء الاصطناعي
+                    وفهرسة النصوص، لتقديم تجربة بحثية تدعم الطالب والباحث والمتخصص.
+                </p>
+                <a href="#search-box" class="btn-gold">جرّب المعجم الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- الاشتراكات -->
+    <section id="plans" class="container plans-section">
+        <div class="section-heading">
+            <span class="eyebrow">خطط الاستخدام</span>
+            <h2>باقات <span class="gradient-text">إيتيميا</span></h2>
+            <p>خطط مناسبة للبحث الفردي والاستخدام الأكاديمي.</p>
+        </div>
+        <div id="plans-grid" class="plans-grid"></div>
+    </section>
+
+    <!-- تواصل معنا -->
+    <section id="contact" class="contact-section">
+        <div class="container contact-inner">
+            <span class="eyebrow">نحن هنا للاستماع إليك</span>
+            <h2>تواصل مع <span class="gradient-text">إيتيميا</span></h2>
+            <p>للاستفسارات والشراكات والتعاون الأكاديمي والاقتراحات.</p>
+
+            <div class="contact-links">
+                <a href="mailto:YOUR_EMAIL" class="contact-link">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>البريد الإلكتروني</span>
+                </a>
+                <a href="https://t.me/AYA" target="_blank" rel="noopener noreferrer" class="contact-link">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>Telegram</span>
+                </a>
+                <a href="https://www.instagram.com/x._ayouch_x/" target="_blank" rel="noopener noreferrer" class="contact-link">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+                <a href="https://www.facebook.com/Ayou Ch" target="_blank" rel="noopener noreferrer" class="contact-link">
+                    <i class="fa-brands fa-facebook"></i>
+                    <span>Facebook</span>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <img src="img/logo.png" alt="ETYMIA">
+            <div>
+                <strong>ETYMIA | إيتيميا</strong>
+                <small>المعجم الرقمي الذكي</small>
+            </div>
+        </div>
+        <p>© 2026 إيتيميا. جميع الحقوق محفوظة.</p>
+        <a href="#top" class="back-top" aria-label="العودة للأعلى">
+            <i class="fa-solid fa-arrow-up"></i>
+        </a>
+    </div>
+</footer>
+
+<!-- نافذة المصادقة -->
+<div id="auth-modal" class="modal hidden">
+    <div class="modal-box">
+        <button type="button" onclick="closeAuth()" class="modal-close" aria-label="إغلاق">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <img src="img/logo.png" class="auth-logo" alt="ETYMIA">
+
+        <form data-view="login" class="auth-form">
+            <h3>تسجيل الدخول</h3>
+            <input name="email" type="email" placeholder="البريد الإلكتروني" required class="inp" autocomplete="email">
+            <input name="password" type="password" placeholder="كلمة السر" required class="inp" autocomplete="current-password">
+            <button type="submit" class="btn-cyan full">دخول</button>
+            <div class="auth-links">
+                <a href="#" onclick="showAuth('forgot');return false">نسيت كلمة السر؟</a>
+                <a href="#" onclick="showAuth('register');return false">إنشاء حساب</a>
+            </div>
+        </form>
+
+        <form data-view="register" class="auth-form hidden">
+            <h3>إنشاء حساب جديد</h3>
+            <input name="name" type="text" placeholder="الاسم الكامل" required class="inp" autocomplete="name">
+            <input name="email" type="email" placeholder="البريد الإلكتروني" required class="inp" autocomplete="email">
+            <input name="password" type="password" minlength="8" placeholder="كلمة السر (8 أحرف على الأقل)" required class="inp" autocomplete="new-password">
+            <button type="submit" class="btn-cyan full">إنشاء الحساب</button>
+            <a href="#" onclick="showAuth('login');return false">لدي حساب بالفعل</a>
+        </form>
+
+        <form data-view="forgot" class="auth-form hidden">
+            <h3>استعادة كلمة السر</h3>
+            <input name="email" type="email" placeholder="البريد الإلكتروني" required class="inp" autocomplete="email">
+            <button type="submit" class="btn-gold full">إرسال رابط الاستعادة</button>
+            <a href="#" onclick="showAuth('login');return false">العودة إلى الدخول</a>
+        </form>
+
+        <form data-view="reset" class="auth-form hidden">
+            <h3>تعيين كلمة سر جديدة</h3>
+            <input name="token" type="hidden">
+            <input name="password" type="password" minlength="8" placeholder="كلمة السر الجديدة" required class="inp" autocomplete="new-password">
+            <button type="submit" class="btn-gold full">حفظ كلمة السر</button>
+            <a href="#" onclick="showAuth('login');return false">العودة إلى الدخول</a>
+        </form>
+
+        <p id="auth-msg" class="auth-message" role="status"></p>
+    </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+<script src="js/etymia-inner.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const menuButton = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+
+    menuButton?.addEventListener('click', () => {
+        mobileNav?.classList.toggle('open');
+    });
+
+    mobileNav?.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileNav.classList.remove('open'));
+    });
+});
+</script>
+
+</body>
+</html>
